@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Anton&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", sans-serif;
+  
+  --color-neon: #CCFF00; /* Toxic Green */
+  --color-anthracite: #1A1A1A;
+  --color-ink: #000000;
+}
+
+@layer base {
+  body {
+    @apply bg-ink text-white font-sans antialiased;
+  }
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10;
+}
+
+.neon-glow {
+  box-shadow: 0 0 20px rgba(204, 255, 0, 0.3);
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+  color: transparent;
+}
+
+.text-stroke-white {
+  -webkit-text-stroke: 1px white;
+  color: transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-ink;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-anthracite rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-neon;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+}
